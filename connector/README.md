@@ -6,6 +6,7 @@ its own systems. It implements the interface in `../docs/INTEGRATION.md`:
 | Endpoint | What it does |
 |---|---|
 | `GET /health` | Host health check, no token: `{ok:true}`. |
+| `GET /sigmet` | Relay of the Aviation Weather Center international SIGMET feed (cached 5 minutes) for browsers that cannot fetch it directly. |
 | `GET /aircraft/REGO`, `PUT /aircraft/REGO` | The aircraft's maintenance record (hours, scheduled items, defects, trend), one document per registration, merged on every PUT so pilots never overwrite each other. |
 | `GET /aircraft` | Fleet summary as JSON: hours, next item due, overdue items, open defects per registration. |
 | `GET /dashboard?token=…` | The same as an HTML page for operations staff (token in the address because a browser tab cannot send the header); refreshes every 5 minutes. |

@@ -1,5 +1,15 @@
 [
   {
+    "version": "2.24",
+    "date": "2026-12-03",
+    "title": "Drawn map with coastline, grid and SIGMETs on the route",
+    "notes": [
+      "The Plan and Enroute sketch is now a real map: Natural Earth coastline and state borders, latitude/longitude grid, major aerodromes, the route with leg track, distance and LSALT, alternates, scale and north; shown whenever the live map is closed or there is no signal.",
+      "Current SIGMETs for the Australian FIRs fetched with the plan and on demand, drawn on the sketch and the live map by hazard colour, listed with validity, levels and movement, and checked against the route (within 10 nm of a leg) and the planned level.",
+      "Connector relays the SIGMET feed for browsers that cannot reach it directly."
+    ]
+  },
+  {
     "version": "2.23",
     "date": "2026-11-24",
     "title": "Aircraft maintenance record shared through the connector; cleaner pages",

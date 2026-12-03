@@ -1,4 +1,4 @@
-const VERSION = "ga-ecl-c2558ff7";
+const VERSION = "ga-ecl-d6f39f40";
 const ASSETS = [
   "./",
   "./index.html",
@@ -42,6 +42,7 @@ const ASSETS = [
   "./perf/c208b.js",
   "./perf/ga8.js",
   "./data/aerodromes.js",
+  "./data/au-outline.js",
   "./data/naips-lib.js",
   "./icons/apple-touch-icon.png",
   "./icons/icon-192.png",
