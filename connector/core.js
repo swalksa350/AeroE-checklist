@@ -7,7 +7,8 @@ async function briefing(naips, p, opts) {
   opts = opts || {}; const log = opts.log || (() => {});
   for (const k of ["dep", "dest", "etd"]) if (!p[k]) throw new Error("missing " + k);
   const locs = [p.dep, p.dest, ...(p.altn || []), ...(p.enroute || [])].map(s => String(s).toUpperCase()).filter((v, i, a) => a.indexOf(v) === i).slice(0, 12);
-  const ref = new Date(); let content = "", source = "naips", charts = [];
+  /* TAF and SIGMET day/hour groups carry no month: resolve them in the month of the planned departure, which is also right for a briefing text pasted or replayed from another month */
+  const ref = p.etd && !isNaN(new Date(p.etd).getTime()) ? new Date(p.etd) : new Date(); let content = "", source = "naips", charts = [];
   if (p.products) { content = p.products; source = "supplied"; }            // for testing or a pasted briefing
   else {
     /* validity: from now until a day after the planned arrival (24 h minimum, 72 h maximum), so NOTAMs starting before the arrival are included */
