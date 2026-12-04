@@ -1,4 +1,4 @@
-const VERSION = "ga-ecl-d6f39f40";
+const VERSION = "ga-ecl-f5a70dee";
 const ASSETS = [
   "./",
   "./index.html",
