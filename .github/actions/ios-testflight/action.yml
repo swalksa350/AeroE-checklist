@@ -49,6 +49,8 @@ runs:
       echo "build=$B" >> "$GITHUB_OUTPUT"
       echo "Marketing version $V, build $B"
 
+  # The archive is signed with the cloud-managed Apple Distribution certificate (no private key on the runner); letting
+  # Xcode default to Apple Development fails on a reused runner image whose development certificate has no key.
   - name: Archive
     env:
       ASC_KEY_ID: ${{ inputs.ASC_KEY_ID }}
@@ -60,7 +62,7 @@ runs:
       set -o pipefail
       xcodebuild -workspace App.xcworkspace -scheme App -configuration Release \
         -destination "generic/platform=iOS" -archivePath "$RUNNER_TEMP/App.xcarchive" \
-        CODE_SIGN_STYLE=Automatic DEVELOPMENT_TEAM="$APPLE_TEAM_ID" \
+        CODE_SIGN_STYLE=Automatic DEVELOPMENT_TEAM="$APPLE_TEAM_ID" CODE_SIGN_IDENTITY="Apple Distribution" \
         MARKETING_VERSION="${{ steps.ver.outputs.marketing }}" CURRENT_PROJECT_VERSION="${{ steps.ver.outputs.build }}" \
         -allowProvisioningUpdates -allowProvisioningDeviceRegistration \
         -authenticationKeyPath "$HOME/private_keys/AuthKey_${ASC_KEY_ID}.p8" \
