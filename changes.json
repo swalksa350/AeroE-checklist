@@ -8,7 +8,8 @@
       "Current SIGMETs for the Australian FIRs fetched with the plan and on demand, drawn on the sketch and the live map by hazard colour, listed with validity, levels and movement, and checked against the route (within 10 nm of a leg) and the planned level.",
       "Connector relays the SIGMET feed for browsers that cannot reach it directly.",
       "SIGMETs are decoded from the NAIPS briefing text itself (polygons, cyclone circles, levels, validity, movement) and drawn and checked against the route; the feed fills in when there is no briefing. Satellite cloud overlay (NASA GIBS Himawari infrared) added to the map layers.",
-      "OzRunways import: a trip file with several flights asks which one to import instead of chaining them into one long route; airway expansion follows the airway forward from the entry point."
+      "OzRunways import: a trip file with several flights asks which one to import instead of chaining them into one long route; airway expansion follows the airway forward from the entry point.",
+      "Enroute nav log in Split View: two compact lines per waypoint under one header row instead of a tall card, revised ETA shown above the planned one, route amendment help behind a ? button."
     ]
   },
   {
